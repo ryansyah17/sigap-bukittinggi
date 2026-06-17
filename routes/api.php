@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\OfficerAuthController;
+use App\Http\Controllers\Api\EmergencyReportController;
+use App\Http\Controllers\Api\TrackingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -56,19 +58,17 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
 
         // Laporan darurat
-        // Route::apiResource('reports', EmergencyReportController::class);
+        Route::get('reports',              [EmergencyReportController::class, 'index']);
+        Route::post('reports',             [EmergencyReportController::class, 'store']);
+        Route::get('reports/aktif-area',   [EmergencyReportController::class, 'aktifArea']);
+        Route::get('reports/{id}',         [EmergencyReportController::class, 'show']);
+        Route::post('reports/{id}/rating', [EmergencyReportController::class, 'rating']);
 
-        // Donor darah
-        // Route::apiResource('blood-requests', BloodRequestController::class);
-        // Route::get('blood-stocks', [BloodStockController::class, 'index']);
+        // Tracking real-time (SSE)
+        Route::get('tracking/units',              [TrackingController::class, 'streamUnit']);
+        Route::get('tracking/laporan/{reportId}', [TrackingController::class, 'streamLaporan']);
+        Route::get('tracking/snapshot',           [TrackingController::class, 'snapshotUnit']);
 
-        // Ambulans & unit
-        // Route::get('ambulances', [AmbulanceController::class, 'index']);
-        // Route::get('fire-units', [FireUnitController::class, 'index']);
-
-        // Bencana & bantuan
-        // Route::apiResource('disasters', DisasterController::class);
-        // Route::apiResource('aid-items', AidItemController::class);
 
     });
 
