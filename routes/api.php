@@ -69,7 +69,12 @@ Route::prefix('v1')->group(function () {
         Route::get('tracking/laporan/{reportId}', [TrackingController::class, 'streamLaporan']);
         Route::get('tracking/snapshot',           [TrackingController::class, 'snapshotUnit']);
 
-
+        // Donor darah
+        Route::get('blood/stocks',              [BloodController::class, 'stocks']);
+        Route::post('blood/request',            [BloodController::class, 'requestBlood']);
+        Route::get('blood/my-requests',         [BloodController::class, 'myRequests']);
+        Route::post('blood/register-donor',     [BloodController::class, 'registerDonor']);
+        Route::post('blood/toggle-available',   [BloodController::class, 'toggleAvailable']);
     });
 
 });
